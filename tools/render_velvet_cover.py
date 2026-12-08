@@ -97,16 +97,16 @@ def matte(w,h):
 
 def layout(view):
     if view=='mobile':
-        return dict(w=480,h=945,top_rule=55,hero=(168,44,295),word=(31,238,277),
-                    role=(39,222),rule_a=369,rule_b=572,
-                    a=(35,405,445,536),b=(35,608,445,807),
-                    rows_a=(4,3),rows_b=(4,4,4),gap_a=73,gap_b=66,
-                    max_a=48,max_b=42,dance=(329,814,94),foot=910)
-    return dict(w=756,h=712,top_rule=55,hero=(393,39,325),word=(44,170,334),
-                role=(49,149),rule_a=344,rule_b=475,
-                a=(39,382,715,446),b=(39,514,579,648),
+        return dict(w=480,h=933,top_rule=55,hero=(168,44,295),word=(31,238,277),
+                    role=(39,222),rule_a=369,
+                    a=(35,405,445,788),
+                    rows_a=(4,4,4,4,3),gap_a=75,
+                    max_a=47,dance=(329,796,94),foot=901)
+    return dict(w=756,h=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
+                role=(49,149),rule_a=344,
+                a=(39,382,715,446),b=(39,467,579,620),
                 rows_a=(7,),rows_b=(6,6),gap_a=69,gap_b=69,
-                max_a=51,max_b=42,dance=(610,520,102),foot=671)
+                max_a=51,max_b=47,dance=(610,480,102),foot=636)
 
 def render(view):
     p=layout(view);w,h=p['w'],p['h']
@@ -118,18 +118,22 @@ def render(view):
     r='GITHUB PROFILE'
     tracked(d,(w-34-round(d.textlength(r,font=f))-2*len(r),34),r,f,'#b0a79c',2)
     d.line((34,p['top_rule'],w-35,p['top_rule']),fill='#514b43')
-    ruled(d,p['rule_a'],'Đồ nghề','07',w)
-    ruled(d,p['rule_b'],'Đang khám phá','12',w)
+    ruled(d,p['rule_a'],'Thành Thạo','19',w)
     tracked(d,(35,p['foot']),'NGHOANGHAU.INDEVS.IN',f,'#b1a79a',1)
     d.line((34,p['foot']-13,w-35,p['foot']-13),fill='#444039')
-    a=arrange(bank('final-stack'),p['rows_a'],p['a'],p['gap_a'],13,p['max_a'])
-    b=arrange(bank('final-stack-extra'),p['rows_b'],p['b'],p['gap_b'],12,p['max_b'])
-    for x,y,label,art,fs in (*a,*b):
-        ff=ImageFont.truetype(FONT,fs)
-        d.text((x,y+art.height+2),label,font=ff,fill='#e1d9cf' if fs==13 else '#c6bcb0',anchor='mt')
+    primary=bank('final-stack')
+    secondary=bank('final-stack-extra')
+    if view=='mobile':
+        tiles=arrange(primary+secondary,p['rows_a'],p['a'],p['gap_a'],13,p['max_a'])
+    else:
+        tiles=arrange(primary,p['rows_a'],p['a'],p['gap_a'],13,p['max_a'])
+        tiles+=arrange(secondary,p['rows_b'],p['b'],p['gap_b'],13,p['max_b'])
+    assert len(tiles)==19
+    for x,y,label,art,fs in tiles:
+        d.text((x,y+art.height+2),label,font=ImageFont.truetype(FONT,fs),fill='#e1d9cf',anchor='mt')
     # The railing keeps the right-side charm separate from the index; it's not another tile.
     if view=='desktop':
-        d.line((594,514,594,641),fill='#443e38')
+        d.line((594,468,594,606),fill='#443e38')
     hx,hy,hw=p['hero'];wx,wy,ww=p['word'];dx,dy,dw=p['dance']
     logo=Relief(face_for_cloth(hero_base().resize((hw,hw),Image.Resampling.LANCZOS)),9.5)
     glyphs,_,_=raster(ART/'hawuj-wordmark.svg',ww)
@@ -156,7 +160,7 @@ def render(view):
         tracked(ImageDraw.Draw(image),(rx,ry),'DEVELOPER',ImageFont.truetype(MONO,13),'#c8b9a8',2.45)
         m=name.render(.12*turn,-.17*swell,.02*turn,1+.024*swell,(0,-3.2*swell),.83*swell,.18+light)
         image.alpha_composite(m,(wx,wy))
-        for x,y,_,tile,_ in (*a,*b):
+        for x,y,_,tile,_ in tiles:
             phase=y/h
             gain=.85*math.exp(-((phase-light)/.145)**2)*swell
             form=tile
@@ -166,13 +170,13 @@ def render(view):
         charm=skeleton(54*i/FRAMES).resize((dw,dw),Image.Resampling.LANCZOS)
         image.alpha_composite(charm,(dx,dy))
         if i==0:
-            image.convert('RGB').save(ART/f'profile-velvet-{view}.png',optimize=True)
+            image.convert('RGB').save(ART/f'profile-velvet-skills-{view}.png',optimize=True)
         gray=np.array(image.convert('L'))
         q=Image.frombytes('P',image.size,LUT[gray].tobytes());q.putpalette(PALETTE)
         frames.append(q)
-    target=ART/f'profile-velvet-{view}.gif'
+    target=ART/f'profile-velvet-skills-{view}.gif'
     frames[0].save(target,save_all=True,append_images=frames[1:],duration=20,loop=0,disposal=1,optimize=False,palette=PALETTE)
-    print(view,w,h,p['rule_a'],p['rule_b'],target.stat().st_size,flush=True)
+    print(view,w,h,p['rule_a'],target.stat().st_size,flush=True)
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('view',choices=['mobile','desktop'])
