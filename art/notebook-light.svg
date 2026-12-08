@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="304" viewBox="0 0 720 304">
+<title>hawuj developer notebook</title>
+<rect width="720" height="304" rx="14" fill="#f0ead9"/>
+<g stroke="#a3b5a5" fill="none"><rect x="12" y="12" width="696" height="280" rx="8"/><path d="M12 54h696M12 249h696M492 54v195"/><circle cx="599" cy="151" r="73"/><circle cx="599" cy="151" r="56" stroke-dasharray="3 5"/><path d="M510 151h180m-91-89v178"/></g>
+<g fill="#43604f" font-family="monospace" font-size="20" font-weight="700"><text x="32" y="40">THE DEVELOPER NOTEBOOK</text><text x="688" y="40" text-anchor="end">VOL.03</text><text x="33" y="276">BUILD / LEARN / REPEAT</text></g>
+<text x="30" y="180" font-family="Georgia,serif" font-size="137" font-weight="bold" letter-spacing="-8" fill="#182f26">hawuj</text>
+<rect x="36" y="202" width="174" height="31" rx="3" fill="#d5ef9b"/><text x="48" y="224" fill="#172b1d" font-family="monospace" font-size="20" letter-spacing="2" font-weight="700">DEVELOPER</text>
+<path d="M551 90l121 54-65 18-34 48Z" fill="#4e7f66" stroke="#182f26" stroke-width="1.2" stroke-linejoin="round"/><path d="M551 90l56 72 65-18Z" fill="#d5ef9b"/><path d="M551 90l56 72-34 48Z" fill="#dbe6cc"/>
+<g fill="#43604f" font-family="monospace" font-size="17"><text x="524" y="85">01</text><text x="650" y="210">03</text><text x="684" y="277" text-anchor="end">FIELD NOTES</text></g>
+<circle cx="599" cy="78" r="4" fill="#182f26"/><circle cx="671" cy="151" r="4" fill="#182f26"/><circle cx="560" cy="212" r="4" fill="#182f26"/>
+</svg>
