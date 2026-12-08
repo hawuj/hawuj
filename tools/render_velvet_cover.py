@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 from animate_engraving import ART,raster,gleam
-from render_one_loop import pendant
+from velvet_hood_cats import hood_pair
 from render_silver_relief import Relief
 from choreograph_silver import ends
 from restore_profile_motion import hero_base
@@ -101,16 +101,25 @@ def layout(view):
                     role=(39,222),rule_a=369,
                     a=(35,405,445,788),
                     rows_a=(5,4,4,4,4),gap_a=75,
-                    max_a=47,dance=(329,796,94),foot=901)
-    return dict(w=756,h=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
+                    max_a=47,cats=(30,784,114),foot=901)
+    return dict(w=756,h=758,panel_height=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
                 role=(49,149),rule_a=344,
                 a=(39,382,715,446),b=(39,467,579,620),
                 rows_a=(7,),rows_b=(7,7),gap_a=69,gap_b=69,
-                max_a=51,max_b=47,dance=(610,480,102),foot=636)
+                max_a=51,max_b=47,cats=(30,605,133),foot=723)
 
 def render(view):
     p=layout(view);w,h=p['w'],p['h']
-    canvas=panel(w,h);d=ImageDraw.Draw(canvas)
+    original_h=p.get('panel_height',h)
+    canvas=panel(w,original_h)
+    if h>original_h:
+        # Extend only the lower velvet, keeping the approved background and light timing above.
+        extended=Image.new('RGBA',(w,h))
+        extended.paste(canvas)
+        band=canvas.crop((0,2*original_h-h,w,original_h))
+        extended.paste(ImageOps.flip(band),(0,original_h))
+        canvas=extended
+    d=ImageDraw.Draw(canvas)
     for x,sx in ((14,1),(w-15,-1)):
         for y,sy in ((14,1),(h-15,-1)):corner(d,x,y,sx,sy)
     f=ImageFont.truetype(MONO,12)
@@ -131,17 +140,13 @@ def render(view):
     assert len(tiles)==len(primary)+len(secondary)
     for x,y,label,art,fs in tiles:
         d.text((x,y+art.height+2),label,font=ImageFont.truetype(FONT,fs),fill='#e1d9cf',anchor='mt')
-    # The railing keeps the right-side charm separate from the index; it's not another tile.
-    if view=='desktop':
-        d.line((594,468,594,606),fill='#443e38')
-    hx,hy,hw=p['hero'];wx,wy,ww=p['word'];dx,dy,dw=p['dance']
+    hx,hy,hw=p['hero'];wx,wy,ww=p['word'];cx,cy,cw=p['cats']
     logo=Relief(face_for_cloth(hero_base().resize((hw,hw),Image.Resampling.LANCZOS)),9.5)
     glyphs,_,_=raster(ART/'hawuj-wordmark.svg',ww)
     name_panel=Image.new('RGBA',(ww+21,glyphs.height+22))
     name_panel.alpha_composite(glyphs,(10,10))
     name=Relief(name_panel,4.6)
     behind_title=matte(ww+30,name_panel.height+42)
-    skeleton=pendant()
     frames=[]
     for i in range(FRAMES):
         t=i/FRAMES; beat=math.sin(t*math.tau)
@@ -161,20 +166,21 @@ def render(view):
         m=name.render(.12*turn,-.17*swell,.02*turn,1+.024*swell,(0,-3.2*swell),.83*swell,.18+light)
         image.alpha_composite(m,(wx,wy))
         for x,y,_,tile,_ in tiles:
-            phase=y/h
+            phase=y/original_h
             gain=.85*math.exp(-((phase-light)/.145)**2)*swell
             form=tile
             if gain>.042:
                 form=gleam(tile,.46+beat*.31,.64*gain).rotate((4.9*turn+7.3)*gain,Image.Resampling.BICUBIC)
             image.alpha_composite(form,(x-form.width//2,y-round(4.2*gain)))
-        charm=skeleton(54*i/FRAMES).resize((dw,dw),Image.Resampling.LANCZOS)
-        image.alpha_composite(charm,(dx,dy))
+        left,right=hood_pair(t,cw)
+        image.alpha_composite(left,(cx,cy))
+        image.alpha_composite(right,(w-cx-cw,cy))
         if i==0:
-            image.convert('RGB').save(ART/f'profile-velvet-skills-{view}.png',optimize=True)
+            image.convert('RGB').save(ART/f'profile-velvet-hood-cats-{view}.png',optimize=True)
         gray=np.array(image.convert('L'))
         q=Image.frombytes('P',image.size,LUT[gray].tobytes());q.putpalette(PALETTE)
         frames.append(q)
-    target=ART/f'profile-velvet-skills-{view}.gif'
+    target=ART/f'profile-velvet-hood-cats-{view}.gif'
     frames[0].save(target,save_all=True,append_images=frames[1:],duration=20,loop=0,disposal=1,optimize=False,palette=PALETTE)
     print(view,w,h,p['rule_a'],target.stat().st_size,flush=True)
 

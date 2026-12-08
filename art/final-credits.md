@@ -6,3 +6,5 @@
 - **Chữ trên nhãn ngôn ngữ:** các nét chữ chuyển sang vector từ Cinzel và UnifrakturMaguntia. Kèm giấy phép SIL OFL 1.1 của [Cinzel](LICENSE-cinzel-OFL.txt) và [UnifrakturMaguntia](LICENSE-unifrakturmaguntia-OFL.txt).
 
 - SilverBullet và OpenBullet: hai biểu tượng khắc bạc tự vẽ cho bìa này, không phải logo chính thức.
+
+- Hai mèo hoodie: minh họa vector tự vẽ, lấy cảm hứng từ áo hoodie đen và chi tiết thêu bạc Chrome Hearts. Không liên kết với thương hiệu.
