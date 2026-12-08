@@ -1,22 +1,27 @@
-<img src="art/silver-circuit.svg" alt="hawuj, Developer. Trái tim bạc chạm hoa trên nền tím đen theo phong cách Y2K." width="760">
+# hawuj
 
-**Developer · Thích thử những thứ tưởng phải cần PC.**
+<p>
+  <img src="art/chrome-hearts.png" alt="Logo Chrome Hearts dạng móng ngựa, từ hồ sơ nhãn hiệu" height="96">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="art/shuffle.png">
+    <img src="art/shuffle.gif" alt="Nhân vật pixel đeo kính đang nhảy shuffle" height="96">
+  </picture>
+</p>
 
-[↗ nghoanghau.indevs.in](https://nghoanghau.indevs.in/) · [↗ Repo công khai](https://github.com/hawuj?tab=repositories)
+Mình viết code, sửa web, lâu lâu lại nghịch terminal trên iPhone.
 
-## Language Deck
+[nghoanghau.indevs.in ↗](https://nghoanghau.indevs.in/) · [Repo công khai ↗](https://github.com/hawuj?tab=repositories)
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="art/language-deck.svg">
-  <img src="art/language-deck.gif" alt="19 icon trong một bảng. Ký hiệu kim cương đặc là công cụ của mình; kim cương rỗng là hướng khám phá." width="640">
-</picture>
+### Đồ nghề
+
+<img src="art/toolbox.svg" alt="Bảng 19 ngôn ngữ và công nghệ; dấu chấm tím là nhóm chính" width="520">
 
 <details>
-<summary>Xem danh sách dưới dạng chữ</summary>
+<summary>Danh sách chữ</summary>
 
-- **◆ Bộ công cụ:** Python, C++, C#, PHP, Go, HTML, CSS.
-- **◇ Khám phá tiếp:** JavaScript, TypeScript, Bash, SQL, Java, Kotlin, Swift, Dart, Rust, Zig, Lua, Ruby.
+- **Chính:** Python, C++, C#, PHP, Go, HTML, CSS.
+- **Khám phá:** JavaScript, TypeScript, Bash, SQL, Java, Kotlin, Swift, Dart, Rust, Zig, Lua, Ruby.
 
 </details>
 
-<sub>HAWUJ / SILVER CIRCUIT · [Ghi chú thiết kế](art/CREDITS.md)</sub>
+<sub>[Nguồn hình](art/sticker-credits.md)</sub>
