@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 260" role="img" aria-labelledby="title">
+  <title id="title">Chrome Hearts Floral Cross, silver interpretation</title>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#e8e3d9"/><stop offset=".19" stop-color="#827f7b"/><stop offset=".38" stop-color="#efece3"/><stop offset=".48" stop-color="#686562"/><stop offset=".53" stop-color="#b8b5ac"/><stop offset=".76" stop-color="#484644"/><stop offset="1" stop-color="#d5d0c6"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1=".42" x2="1" y2=".56">
+      <stop stop-color="#8a8680"/><stop offset=".38" stop-color="#f8f5eb"/><stop offset=".45" stop-color="#fefbf0"/><stop offset=".53" stop-color="#9a9690"/><stop offset="1" stop-color="#5a5754"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4f0e8"/><stop offset=".29" stop-color="#847f78"/><stop offset=".37" stop-color="#dad5cb"/><stop offset=".68" stop-color="#77736d"/><stop offset="1" stop-color="#383534"/>
+    </linearGradient>
+    <radialGradient id="boss" cx=".34" cy=".24" r=".81">
+      <stop stop-color="#fffdf6"/><stop offset=".29" stop-color="#d6d1c8"/><stop offset=".68" stop-color="#78736d"/><stop offset=".83" stop-color="#393633"/><stop offset="1" stop-color="#c3beb4"/>
+    </radialGradient>
+    <g id="arm">
+      <path d="M102 34Q113 15 130 7Q147 15 158 34L148 121H112Z" fill="url(#spine)" stroke="#343130" stroke-width="3.2"/>
+      <path d="M67 31C80 18 94 20 106 30C123 45 130 79 131 121L106 122C107 89 101 49 67 31Z" fill="url(#petal)" stroke="#302d2b" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M193 31C180 18 166 20 154 30C137 45 130 79 129 121L154 122C153 89 159 49 193 31Z" fill="url(#petal)" stroke="#302d2b" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M73 30C98 24 114 52 119 92 M187 30C162 24 146 52 141 92 M130 11V101" fill="none" stroke="#e6e0d5" stroke-opacity=".69" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M94 43C111 62 113 87 114 103 M166 43C149 62 147 87 146 103" fill="none" stroke="#514c47" stroke-opacity=".8" stroke-width="1.9"/>
+    </g>
+  </defs>
+  <path d="M130 6Q148 14 158 32Q175 13 197 31C165 47 156 78 156 104C180 104 215 92 229 62Q246 79 228 103Q249 113 254 130Q249 147 228 157Q246 181 229 198C215 168 180 156 156 156C156 182 165 213 197 229Q175 247 158 228Q148 246 130 254Q112 246 102 228Q85 247 63 229C95 213 104 182 104 156C80 156 45 168 31 198Q14 181 32 157Q11 147 6 130Q11 113 32 103Q14 79 31 62C45 92 80 104 104 104C104 78 95 47 63 31Q85 13 102 32Q112 14 130 6Z" fill="url(#base)" stroke="#aca69b" stroke-width="3"/>
+  <use xlink:href="#arm"/>
+  <use xlink:href="#arm" transform="rotate(90 130 130)"/>
+  <use xlink:href="#arm" transform="rotate(180 130 130)"/>
+  <use xlink:href="#arm" transform="rotate(270 130 130)"/>
+  <circle cx="130" cy="130" r="31" fill="#292727" stroke="#b5afa6" stroke-width="2.4"/>
+  <circle cx="130" cy="130" r="26.2" fill="url(#boss)" stroke="#d3cbbc" stroke-width="1.8"/>
+  <path d="M112 129a18 18 0 0 1 21-17" fill="none" stroke="#fff9ef" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

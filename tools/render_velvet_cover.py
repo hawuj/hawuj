@@ -8,7 +8,6 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 from animate_engraving import ART,raster,gleam
-from velvet_lookbook import cover_study
 from render_silver_relief import Relief
 from choreograph_silver import ends
 from restore_profile_motion import hero_base
@@ -97,16 +96,16 @@ def matte(w,h):
 
 def layout(view):
     if view=='mobile':
-        return dict(w=480,h=992,panel_height=933,top_rule=55,hero=(168,44,295),word=(31,238,277),
+        return dict(w=480,h=933,top_rule=55,hero=(168,44,295),word=(31,238,277),
                     role=(39,222),rule_a=369,
                     a=(35,405,445,788),
                     rows_a=(5,4,4,4,4),gap_a=75,
-                    max_a=47,look=(34,817,145,122),foot=961)
-    return dict(w=756,h=819,panel_height=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
+                    max_a=47,cross=(28,780,105),foot=901)
+    return dict(w=756,h=749,panel_height=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
                 role=(49,149),rule_a=344,
                 a=(39,382,715,446),b=(39,467,579,620),
                 rows_a=(7,),rows_b=(7,7),gap_a=69,gap_b=69,
-                max_a=51,max_b=47,look=(34,643,191,124),foot=788)
+                max_a=51,max_b=47,cross=(32,607,107),foot=719)
 
 def render(view):
     p=layout(view);w,h=p['w'],p['h']
@@ -140,15 +139,12 @@ def render(view):
     assert len(tiles)==len(primary)+len(secondary)
     for x,y,label,art,fs in tiles:
         d.text((x,y+art.height+2),label,font=ImageFont.truetype(FONT,fs),fill='#e1d9cf',anchor='mt')
-    lx,ly,lw,lh=p['look']
-    # The contact sheets are separate from the language grid, with no added fake credits.
-    field=ImageFont.truetype(MONO,11)
-    for j,label in enumerate(('01 / FRONT','02 / REVERSE')):
-        x=lx if j==0 else w-lx-lw
-        tracked(d,(x,ly-20),label,field,'#a99e91',1)
-    d.line((lx,ly-29,w-lx-1,ly-29),fill='#403a35')
-    d.text((w//2,ly+lh//2-3),'LOOKBOOK',font=field,fill='#c3b7a9',anchor='mm')
-    d.line((w//2-12,ly+lh//2+13,w//2+12,ly+lh//2+13),fill='#655c51')
+    cx,cy,cw=p['cross']
+    inset=13
+    jewel_src,_,_=raster(ART/'ch-floral-cross-silver.svg',cw-inset*2)
+    jewel_pad=Image.new('RGBA',(cw,cw))
+    jewel_pad.alpha_composite(jewel_src,(inset,inset))
+    jewel=Relief(jewel_pad,4.1)
     hx,hy,hw=p['hero'];wx,wy,ww=p['word']
     logo=Relief(face_for_cloth(hero_base().resize((hw,hw),Image.Resampling.LANCZOS)),9.5)
     glyphs,_,_=raster(ART/'hawuj-wordmark.svg',ww)
@@ -181,14 +177,26 @@ def render(view):
             if gain>.042:
                 form=gleam(tile,.46+beat*.31,.64*gain).rotate((4.9*turn+7.3)*gain,Image.Resampling.BICUBIC)
             image.alpha_composite(form,(x-form.width//2,y-round(4.2*gain)))
-        for side,x in enumerate((lx,w-lx-lw)):
-            image.alpha_composite(cover_study(lw,lh,t,side),(x,ly))
+        # The two crosses turn inward on the same clock; alternate the glints.
+        for side,x in enumerate((cx,w-cx-cw)):
+            mirror=1-2*side
+            theta=math.tau*(t-.16)
+            lean=math.sin(theta)
+            power=.5+.5*math.cos(theta)
+            cross=jewel.render(mirror*(.21+.43*lean),.10*math.sin(2*theta),
+                               mirror*(.09*lean-.08),1+.033*power,
+                               (mirror*2*lean,-3.4*power),.42+.58*power,.56+.29*lean)
+            spark=max(0,math.cos(math.tau*(t-(.32+.43*side))))**25
+            accents=Image.new('RGBA',cross.size)
+            glint(accents,cw*(.50+.15*mirror),cw*.36,8.5*spark,.78*spark)
+            cross.alpha_composite(accents)
+            image.alpha_composite(cross,(x,cy))
         if i==0:
-            image.convert('RGB').save(ART/f'profile-velvet-lookbook-{view}.png',optimize=True)
+            image.convert('RGB').save(ART/f'profile-velvet-crosses-{view}.png',optimize=True)
         gray=np.array(image.convert('L'))
         q=Image.frombytes('P',image.size,LUT[gray].tobytes());q.putpalette(PALETTE)
         frames.append(q)
-    target=ART/f'profile-velvet-lookbook-{view}.gif'
+    target=ART/f'profile-velvet-crosses-{view}.gif'
     frames[0].save(target,save_all=True,append_images=frames[1:],duration=20,loop=0,disposal=1,optimize=False,palette=PALETTE)
     print(view,w,h,p['rule_a'],target.stat().st_size,flush=True)
 
