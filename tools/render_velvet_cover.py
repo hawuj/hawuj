@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 from animate_engraving import ART,raster,gleam
-from velvet_hood_cats import hood_pair
+from velvet_lookbook import cover_study
 from render_silver_relief import Relief
 from choreograph_silver import ends
 from restore_profile_motion import hero_base
@@ -97,16 +97,16 @@ def matte(w,h):
 
 def layout(view):
     if view=='mobile':
-        return dict(w=480,h=933,top_rule=55,hero=(168,44,295),word=(31,238,277),
+        return dict(w=480,h=992,panel_height=933,top_rule=55,hero=(168,44,295),word=(31,238,277),
                     role=(39,222),rule_a=369,
                     a=(35,405,445,788),
                     rows_a=(5,4,4,4,4),gap_a=75,
-                    max_a=47,cats=(30,784,114),foot=901)
-    return dict(w=756,h=758,panel_height=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
+                    max_a=47,look=(34,817,145,122),foot=961)
+    return dict(w=756,h=819,panel_height=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
                 role=(49,149),rule_a=344,
                 a=(39,382,715,446),b=(39,467,579,620),
                 rows_a=(7,),rows_b=(7,7),gap_a=69,gap_b=69,
-                max_a=51,max_b=47,cats=(30,605,133),foot=723)
+                max_a=51,max_b=47,look=(34,643,191,124),foot=788)
 
 def render(view):
     p=layout(view);w,h=p['w'],p['h']
@@ -140,7 +140,16 @@ def render(view):
     assert len(tiles)==len(primary)+len(secondary)
     for x,y,label,art,fs in tiles:
         d.text((x,y+art.height+2),label,font=ImageFont.truetype(FONT,fs),fill='#e1d9cf',anchor='mt')
-    hx,hy,hw=p['hero'];wx,wy,ww=p['word'];cx,cy,cw=p['cats']
+    lx,ly,lw,lh=p['look']
+    # The contact sheets are separate from the language grid, with no added fake credits.
+    field=ImageFont.truetype(MONO,11)
+    for j,label in enumerate(('01 / FRONT','02 / REVERSE')):
+        x=lx if j==0 else w-lx-lw
+        tracked(d,(x,ly-20),label,field,'#a99e91',1)
+    d.line((lx,ly-29,w-lx-1,ly-29),fill='#403a35')
+    d.text((w//2,ly+lh//2-3),'LOOKBOOK',font=field,fill='#c3b7a9',anchor='mm')
+    d.line((w//2-12,ly+lh//2+13,w//2+12,ly+lh//2+13),fill='#655c51')
+    hx,hy,hw=p['hero'];wx,wy,ww=p['word']
     logo=Relief(face_for_cloth(hero_base().resize((hw,hw),Image.Resampling.LANCZOS)),9.5)
     glyphs,_,_=raster(ART/'hawuj-wordmark.svg',ww)
     name_panel=Image.new('RGBA',(ww+21,glyphs.height+22))
@@ -172,15 +181,14 @@ def render(view):
             if gain>.042:
                 form=gleam(tile,.46+beat*.31,.64*gain).rotate((4.9*turn+7.3)*gain,Image.Resampling.BICUBIC)
             image.alpha_composite(form,(x-form.width//2,y-round(4.2*gain)))
-        left,right=hood_pair(t,cw)
-        image.alpha_composite(left,(cx,cy))
-        image.alpha_composite(right,(w-cx-cw,cy))
+        for side,x in enumerate((lx,w-lx-lw)):
+            image.alpha_composite(cover_study(lw,lh,t,side),(x,ly))
         if i==0:
-            image.convert('RGB').save(ART/f'profile-velvet-hood-cats-{view}.png',optimize=True)
+            image.convert('RGB').save(ART/f'profile-velvet-lookbook-{view}.png',optimize=True)
         gray=np.array(image.convert('L'))
         q=Image.frombytes('P',image.size,LUT[gray].tobytes());q.putpalette(PALETTE)
         frames.append(q)
-    target=ART/f'profile-velvet-hood-cats-{view}.gif'
+    target=ART/f'profile-velvet-lookbook-{view}.gif'
     frames[0].save(target,save_all=True,append_images=frames[1:],duration=20,loop=0,disposal=1,optimize=False,palette=PALETTE)
     print(view,w,h,p['rule_a'],target.stat().st_size,flush=True)
 

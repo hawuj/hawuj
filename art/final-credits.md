@@ -8,3 +8,5 @@
 - SilverBullet và OpenBullet: hai biểu tượng khắc bạc tự vẽ cho bìa này, không phải logo chính thức.
 
 - Hai mèo hoodie: minh họa vector tự vẽ, lấy cảm hứng từ áo hoodie đen và chi tiết thêu bạc Chrome Hearts. Không liên kết với thương hiệu.
+
+- Velvet Lookbook: hình thời trang tạo cho hồ sơ bằng công cụ tạo ảnh, dựng GIF từ hai góc áo bằng chuyển động máy và ánh sáng. Không phải ảnh chiến dịch hay sản phẩm chính thức của Chrome Hearts.
