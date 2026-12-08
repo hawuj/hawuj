@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 294" width="720" height="294">
+<title>hawuj / Developer Index</title>
+<rect width="720" height="294" rx="12" fill="#f2ecdc"/>
+<g fill="none" stroke="#bec9b9"><rect x="10" y="10" width="700" height="274" rx="6"/><path d="M11 54h698M11 240h698M518 54v186"/><circle cx="608" cy="147" r="76"/><circle cx="608" cy="147" r="60" stroke-dasharray="2 5"/><path d="M523 147h169m-84-85v170"/></g>
+<g font-family="monospace" font-size="16" font-weight="700" letter-spacing="1.6" fill="#3d5b4e"><text x="30" y="38">HAWUJ / INDEX</text><text x="689" y="38" text-anchor="end">GITHUB · 02</text><text x="31" y="268">CODE / WEB / NOTES</text><text x="689" y="268" text-anchor="end">FIG.01</text></g>
+<text x="28" y="176" font-family="Georgia,serif" font-size="133" font-weight="bold" letter-spacing="-9" fill="#19362b">hawuj</text>
+<rect x="33" y="197" width="139" height="27" fill="#d3eea0"/>
+<text x="44" y="216" font-family="monospace" font-size="16" letter-spacing="2" font-weight="700" fill="#172b1d">DEVELOPER</text>
+<path d="M561 92l110 52-59 12-29 44Z" fill="#2a5544" stroke="#19362b" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M561 92l51 64-29 44Z" fill="#609576"/>
+<path d="M561 92l51 64 59-12Z" fill="#d3eea0"/>
+<circle cx="667" cy="95" r="4" fill="#9c502e"/><circle cx="550" cy="194" r="3" fill="#9c502e"/>
+</svg>
