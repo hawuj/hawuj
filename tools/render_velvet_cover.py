@@ -100,12 +100,12 @@ def layout(view):
         return dict(w=480,h=933,top_rule=55,hero=(168,44,295),word=(31,238,277),
                     role=(39,222),rule_a=369,
                     a=(35,405,445,788),
-                    rows_a=(4,4,4,4,3),gap_a=75,
+                    rows_a=(5,4,4,4,4),gap_a=75,
                     max_a=47,dance=(329,796,94),foot=901)
     return dict(w=756,h=677,top_rule=55,hero=(393,39,325),word=(44,170,334),
                 role=(49,149),rule_a=344,
                 a=(39,382,715,446),b=(39,467,579,620),
-                rows_a=(7,),rows_b=(6,6),gap_a=69,gap_b=69,
+                rows_a=(7,),rows_b=(7,7),gap_a=69,gap_b=69,
                 max_a=51,max_b=47,dance=(610,480,102),foot=636)
 
 def render(view):
@@ -118,17 +118,17 @@ def render(view):
     r='GITHUB PROFILE'
     tracked(d,(w-34-round(d.textlength(r,font=f))-2*len(r),34),r,f,'#b0a79c',2)
     d.line((34,p['top_rule'],w-35,p['top_rule']),fill='#514b43')
-    ruled(d,p['rule_a'],'Thành Thạo','19',w)
+    primary=bank('final-stack')
+    secondary=bank('final-stack-extra')+bank('final-stack-tools')
+    ruled(d,p['rule_a'],'Thành Thạo',str(len(primary)+len(secondary)),w)
     tracked(d,(35,p['foot']),'NGHOANGHAU.INDEVS.IN',f,'#b1a79a',1)
     d.line((34,p['foot']-13,w-35,p['foot']-13),fill='#444039')
-    primary=bank('final-stack')
-    secondary=bank('final-stack-extra')
     if view=='mobile':
         tiles=arrange(primary+secondary,p['rows_a'],p['a'],p['gap_a'],13,p['max_a'])
     else:
         tiles=arrange(primary,p['rows_a'],p['a'],p['gap_a'],13,p['max_a'])
         tiles+=arrange(secondary,p['rows_b'],p['b'],p['gap_b'],13,p['max_b'])
-    assert len(tiles)==19
+    assert len(tiles)==len(primary)+len(secondary)
     for x,y,label,art,fs in tiles:
         d.text((x,y+art.height+2),label,font=ImageFont.truetype(FONT,fs),fill='#e1d9cf',anchor='mt')
     # The railing keeps the right-side charm separate from the index; it's not another tile.
