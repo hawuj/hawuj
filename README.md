@@ -1,16 +1,15 @@
-## Hi there 👋
+# hawuj · Developer
 
-<!--
-**hawuj/hawuj** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Thích thử những thứ tưởng phải cần PC. Đây là nơi mình lưu code và những thử nghiệm nhỏ.
 
-Here are some ideas to get you started:
+## Ngôn ngữ lập trình
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+![Python](badges/python.svg) ![C++](badges/cpp.svg) ![C#](badges/csharp.svg) ![PHP](badges/php.svg) ![Go](badges/go.svg)
+
+## Web
+
+![HTML](badges/html.svg) ![CSS](badges/css.svg)
+
+## Kết nối
+
+[Portfolio](https://web-profile-hawuj.waghau123.workers.dev/)
