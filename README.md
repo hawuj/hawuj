@@ -3,7 +3,10 @@
     <source media="(prefers-reduced-motion: reduce)" srcset="art/chrome-hearts-silver.png">
     <img src="art/chrome-hearts-silver.gif" alt="Móng ngựa Chrome Hearts ánh bạc" width="280">
   </picture>
-  <h1><img src="art/hawuj-wordmark.svg" alt="hawuj" width="208"></h1>
+  <h1><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="art/hawuj-wordmark.svg">
+    <img src="art/hawuj-wordmark-motion.gif" alt="hawuj" width="208">
+  </picture></h1>
   <p>Mình viết code, sửa web, lâu lâu lại nghịch terminal trên iPhone.</p>
   <p><a href="https://nghoanghau.indevs.in/">nghoanghau.indevs.in ↗</a> · <a href="https://github.com/hawuj?tab=repositories">Repo công khai ↗</a></p>
 </div>
@@ -11,12 +14,17 @@
 <div align="center">
   <h2>Đồ nghề</h2>
   <picture>
-    <source media="(max-width: 520px)" srcset="art/final-stack-mobile.svg">
-    <img src="art/final-stack.svg" alt="Python, C++, C#, PHP, Go, HTML, CSS" width="560">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 520px)" srcset="art/final-stack-mobile.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="art/final-stack.svg">
+    <source media="(max-width: 520px)" srcset="art/final-stack-mobile-motion.gif">
+    <img src="art/final-stack-motion.gif" alt="Python, C++, C#, PHP, Go, HTML, CSS" width="560">
   </picture>
   <details>
     <summary>Đang khám phá thêm</summary>
-    <p><img src="art/final-stack-extra.svg" alt="JavaScript, TypeScript, Bash, SQL, Java, Kotlin, Swift, Dart, Rust, Zig, Lua, Ruby" width="420"></p>
+    <p><picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="art/final-stack-extra.svg">
+      <img src="art/final-stack-extra-motion.gif" alt="JavaScript, TypeScript, Bash, SQL, Java, Kotlin, Swift, Dart, Rust, Zig, Lua, Ruby" width="420">
+    </picture></p>
   </details>
 </div>
 
