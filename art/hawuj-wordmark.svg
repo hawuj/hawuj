@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="333" height="125" viewBox="0 0 333 125" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">hawuj</title>
+  <desc>Hand-drawn lowercase blackletter in engraved oxidized silver.</desc>
+  <defs>
+    <path id="word" fill-rule="evenodd" d="
+      M12 86 20 78V28L13 23 29 7 41 15 36 25V48L51 35 66 45 62 53V77L70 81 56 94 45 86V54L40 50 36 54V77L43 82 29 94Z
+      M77 44 99 35 117 42 123 39 121 51V78L128 82 114 94 106 87 96 94 80 88 74 78 75 66 87 56 106 58V48L96 44 85 49 81 54Z
+      M91 68 89 77 95 83 105 77V65L98 63Z
+      M135 46 146 35 157 43 153 50 156 75 165 81 169 76 166 49 173 42 182 37 189 44 184 51 187 75 196 80 201 75 197 51 192 45 205 35 217 44 213 52 216 77 199 94 184 90 174 83 162 94 145 87 139 79 137 54 132 51Z
+      M222 46 236 35 248 44 244 53V75L253 82 265 74V53L258 47 273 35 284 43 280 53V78L287 82 273 94 265 86 253 94 236 88 229 80V53L222 50Z
+      M294 20 307 12 321 23 308 32Z
+      M291 46 306 35 319 44 315 54V86L308 102 292 115 279 117 267 110 276 101 283 106 292 105 300 95V54L292 51Z" />
+    <linearGradient id="silver" x1="0" x2="0" y1="8" y2="117" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bbc6ce"/>
+      <stop offset=".15" stop-color="#6a7178"/>
+      <stop offset=".23" stop-color="#eff1ed"/>
+      <stop offset=".36" stop-color="#a9b3ba"/>
+      <stop offset=".49" stop-color="#d4dadb"/>
+      <stop offset=".55" stop-color="#646c73"/>
+      <stop offset=".64" stop-color="#30373d"/>
+      <stop offset=".71" stop-color="#8c959a"/>
+      <stop offset=".78" stop-color="#f4f5ef"/>
+      <stop offset=".87" stop-color="#8e999f"/>
+      <stop offset="1" stop-color="#d1d6d4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="75" y1="22" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2f4ef"/>
+      <stop offset=".33" stop-color="#697279"/>
+      <stop offset=".56" stop-color="#d7dddd"/>
+      <stop offset=".83" stop-color="#6e777e"/>
+      <stop offset="1" stop-color="#f1f1eb"/>
+    </linearGradient>
+    <linearGradient id="cut" x1="0" x2="0" y1="18" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbfcf5" stop-opacity=".84"/>
+      <stop offset=".57" stop-color="#151b20" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#fbfcf4" stop-opacity=".55"/>
+    </linearGradient>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <path d="M0 1h5M0 4h2" stroke="#fff" opacity=".13" stroke-width=".31"/>
+    </pattern>
+    <clipPath id="letters"><use href="#word" clip-rule="evenodd"/></clipPath>
+  </defs>
+  <use href="#word" fill="#1a1e23" stroke="#d8dddc" stroke-width="4.1" stroke-opacity=".8" stroke-linejoin="round"/>
+  <use href="#word" fill="url(#silver)" stroke="#21272d" stroke-width="2.35" stroke-linejoin="round"/>
+  <use href="#word" fill="url(#grain)"/>
+  <g clip-path="url(#letters)" fill="none" stroke-linejoin="miter">
+    <use href="#word" stroke="url(#edge)" stroke-width="5.1" opacity=".67"/>
+    <path d="M24 23 29 17 30 23V77L25 84M45 48l6-6 6 6-2 5v28l3 4 M83 44l16-4 13 6 1 33-4 4 M82 74l3-5m12 19 7-5 M145 43l-4 6 4 28 6 6m22-33 4-6 3 32 6 7m17-36 6-4-3 8 4 25-9 10 M232 48l6-6 3 6-3 28 6 8m26-38 5-4-2 11v22l4 8 M298 22l9-5 9 6m-16 24 6-5 4 6-3 8v32l-6 12-10 11-10 2" stroke="#11181e" stroke-width="1.7" opacity=".77" transform="translate(.4 .7)"/>
+    <path d="M24 23 29 17 30 23V77L25 84M45 48l6-6 6 6-2 5v28l3 4 M83 44l16-4 13 6 1 33-4 4 M82 74l3-5m12 19 7-5 M145 43l-4 6 4 28 6 6m22-33 4-6 3 32 6 7m17-36 6-4-3 8 4 25-9 10 M232 48l6-6 3 6-3 28 6 8m26-38 5-4-2 11v22l4 8 M298 22l9-5 9 6m-16 24 6-5 4 6-3 8v32l-6 12-10 11-10 2" stroke="url(#cut)" stroke-width=".95"/>
+  </g>
+</svg>
