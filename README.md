@@ -9,9 +9,9 @@
 
 ## 01 / Dự án nổi bật
 
-**[Personal Index ↗](https://web-profile-hawuj.waghau123.workers.dev/)** · Portfolio cá nhân
+**[nghoanghau.indevs.in ↗](https://nghoanghau.indevs.in/)** · Portfolio cá nhân
 
-Mình chọn một con trỏ gấp giấy thay cho logo, rồi biến nó thành vật thể 3D ở đầu trang. Trang có giao diện Việt/Anh và một terminal mô phỏng để khám phá nội dung.
+Portfolio có giao diện Việt/Anh, đồ họa 3D và một terminal mô phỏng để khám phá nội dung.
 
 > Thử mở terminal trên portfolio và gõ `whoami` hoặc `skills`.
 
@@ -19,12 +19,21 @@ Mình chọn một con trỏ gấp giấy thay cho logo, rồi biến nó thành
 
 **Ngôn ngữ lập trình**
 
-![Python](badges/python.svg) ![C++](badges/cpp.svg) ![C#](badges/csharp.svg) ![PHP](badges/php.svg) ![Go](badges/go.svg)
+<p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="badges/python.svg"><img alt="Python" src="badges/python.gif" height="31"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="badges/cpp.svg"><img alt="C++" src="badges/cpp.gif" height="31"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="badges/csharp.svg"><img alt="C#" src="badges/csharp.gif" height="31"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="badges/php.svg"><img alt="PHP" src="badges/php.gif" height="31"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="badges/go.svg"><img alt="Go" src="badges/go.gif" height="31"></picture>
+</p>
 
 **Giao diện web**
 
-![HTML](badges/html.svg) ![CSS](badges/css.svg)
+<p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="badges/html.svg"><img alt="HTML" src="badges/html.gif" height="31"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="badges/css.svg"><img alt="CSS" src="badges/css.gif" height="31"></picture>
+</p>
 
 ## 03 / Kết nối
 
-[Mở portfolio ↗](https://web-profile-hawuj.waghau123.workers.dev/) · [Xem repo công khai ↗](https://github.com/hawuj?tab=repositories)
+[Mở portfolio ↗](https://nghoanghau.indevs.in/) · [Xem repo công khai ↗](https://github.com/hawuj?tab=repositories)
