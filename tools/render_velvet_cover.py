@@ -121,16 +121,9 @@ def render(view):
     d=ImageDraw.Draw(canvas)
     for x,sx in ((14,1),(w-15,-1)):
         for y,sy in ((14,1),(h-15,-1)):corner(d,x,y,sx,sy)
-    f=ImageFont.truetype(MONO,12)
-    tracked(d,(34,34),'HAWUJ',f,'#dad2c6',2)
-    r='GITHUB PROFILE'
-    tracked(d,(w-34-round(d.textlength(r,font=f))-2*len(r),34),r,f,'#b0a79c',2)
-    d.line((34,p['top_rule'],w-35,p['top_rule']),fill='#514b43')
     primary=bank('final-stack')
     secondary=bank('final-stack-extra')+bank('final-stack-tools')
-    ruled(d,p['rule_a'],'Thành Thạo',str(len(primary)+len(secondary)),w)
-    tracked(d,(35,p['foot']),'NGHOANGHAU.INDEVS.IN',f,'#b1a79a',1)
-    d.line((34,p['foot']-13,w-35,p['foot']-13),fill='#444039')
+    ruled(d,p['rule_a'],'Ngôn ngữ & công cụ',str(len(primary)+len(secondary)),w)
     if view=='mobile':
         tiles=arrange(primary+secondary,p['rows_a'],p['a'],p['gap_a'],13,p['max_a'])
     else:
@@ -166,8 +159,6 @@ def render(view):
         hero.alpha_composite(dot)
         image.alpha_composite(hero,(hx,hy))
         if view=='mobile':image.alpha_composite(behind_title,(wx-12,wy-24))
-        rx,ry=p['role']
-        tracked(ImageDraw.Draw(image),(rx,ry),'DEVELOPER',ImageFont.truetype(MONO,13),'#c8b9a8',2.45)
         m=name.render(.12*turn,-.17*swell,.02*turn,1+.024*swell,(0,-3.2*swell),.83*swell,.18+light)
         image.alpha_composite(m,(wx,wy))
         for x,y,_,tile,_ in tiles:
